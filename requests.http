@@ -1,0 +1,23 @@
+### Send an activation link (always returns 200)
+POST http://localhost:8010/notifications/activation/email
+Content-Type: application/json
+
+{
+    "locale": "en",
+    "app_info": {
+        "id": "example",
+        "name": "Example",
+        "logo_url": "https://www.example.com/logo.png",
+        "website": "https://www.example.com",
+        "push_email": "noreply@example.com",
+        "support_email": "support@example.com"
+    },
+    "recipient": {
+        "name": "Not Necessary",
+        "email": "unnecessary@example.com"
+    },
+    "activation_data": {
+        "activation_link": "https://api.example.com/account/activation?token=...",
+        "expiration_time": 900
+    }
+}

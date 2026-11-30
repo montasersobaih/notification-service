@@ -1,0 +1,47 @@
+server:
+  port: 8010
+spring:
+  application:
+    name: notification-service
+  thymeleaf:
+    cache: false
+  mail:
+    host: ${MAIL_SERVICE_PROVIDER_HOST}
+    port: 465
+    username: ${MAIL_SERVICE_PROVIDER_USERNAME}
+    password: ${MAIL_SERVICE_PROVIDER_PASSWORD}
+    sender: ${MAIL_SERVICE_PROVIDER_SENDER}
+    properties:
+      mail.smtp:
+        auth: true
+        ssl.enable: true
+        connectiontimeout: 5000
+        timeout: 5000
+        writetimeout: 5000
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST}
+    ssl:
+      enabled: true
+      verify-hostname: true
+      trust-store: file:/etc/service/truststore/truststore.p12
+      trust-store-type: PKCS12
+      trust-store-password: ${TRUST_STORE_PASSWORD}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+        concurrency: 2
+        max-concurrency: 5
+        prefetch: 10
+        retry:
+          enabled: true
+          initial-interval: 2s
+          multiplier: 2
+          max-retries: 3
+logging:
+  level:
+    root: error

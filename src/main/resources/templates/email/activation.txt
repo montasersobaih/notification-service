@@ -1,0 +1,16 @@
+[(${appName})] — Activate your account
+
+Hi [(${recipientName})],
+
+Welcome aboard! You're one click away from your [(${appName})] workspace. Confirm your email address with the link below:
+
+[(${activationUrl})]
+
+This link expires in [(${expirationTime})] and can only be used once.
+
+Didn't create a [(${appName})] account? You can safely ignore this email; no account will be activated.
+
+Need a hand? Email [(${supportEmail})].
+
+© [(${year})] [(${appName})]. All rights reserved.
+This is an automated message.

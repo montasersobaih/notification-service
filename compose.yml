@@ -1,0 +1,29 @@
+services:
+  notification-service-build:
+    profiles: [ "build" ]
+    image: notification-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        JAVA_VERSION: ${JAVA_VERSION}
+        APPLICATION_FILE_NAME: ${APPLICATION_FILE_NAME}
+        TRUST_STORE_PASSWORD: ${TRUST_STORE_PASSWORD}
+  notification-service:
+    profiles: [ "run" ]
+    image: notification-service
+    container_name: notification_service
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      MAIL_SERVICE_PROVIDER_HOST: ${MAIL_SERVICE_PROVIDER_HOST}
+      MAIL_SERVICE_PROVIDER_USERNAME: ${MAIL_SERVICE_PROVIDER_USERNAME}
+      MAIL_SERVICE_PROVIDER_PASSWORD: ${MAIL_SERVICE_PROVIDER_PASSWORD}
+      MAIL_SERVICE_PROVIDER_SENDER: ${MAIL_SERVICE_PROVIDER_SENDER}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_PORT: ${RABBITMQ_PORT}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VIRTUAL_HOST: ${RABBITMQ_VIRTUAL_HOST}
+      TRUST_STORE_PASSWORD: ${TRUST_STORE_PASSWORD}
+      APPLICATION_FILE_NAME: ${APPLICATION_FILE_NAME}

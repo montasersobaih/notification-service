@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title th:with="message=#{message.mail.activation.template.meta.tab-title}"
+           th:text="${T(java.lang.String).format(message, appName)}">Account activation | App Name</title>
+    <style type="text/css">
+        /* Media queries cannot be inlined on elements; kept in-head as progressive enhancement. */
+        @media only screen and (max-width: 620px) {
+            .wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .px {
+                padding-left: 26px !important;
+                padding-right: 26px !important;
+            }
+
+            .hero-title {
+                font-size: 29px !important;
+            }
+
+            .hide-mobile {
+                display: none !important;
+            }
+
+            .btn-cell {
+                width: 100% !important;
+            }
+
+            .btn-link {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body
+    style="margin: 0; padding: 0; background-color: #eef2f8; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+<div class="pre-header"
+     style="display: none; font-size: 1px; color: #eef2f8; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all;"
+     th:text="#{message.mail.activation.template.pre-header(${appName}, ${expirationTime})}">
+    Confirm your email address to finish setting up your account.
+</div>
+<table role="presentation" class="page table-reset" style="border: 0; border-spacing: 0; width: 100%; background-color: #eef2f8;">
+    <tr>
+        <td class="page-cell" style="padding: 36px 12px; text-align: center;">
+            <table role="presentation" class="wrapper table-reset"
+                   style="border: 1px solid #e2e8f0; border-spacing: 0; width: 600px; max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden;">
+                <tr>
+                    <td class="header px" style="padding: 16px 48px; background-color: #0f172a;">
+                        <table role="presentation" class="table-reset header-inner" style="border: 0; border-spacing: 0; width: 100%;">
+                            <tr>
+                                <td class="header-brand-cell" style="padding: 0; text-align: left; vertical-align: middle;">
+                                    <!-- Display text-based logo when logoUrl is null -->
+                                    <table role="presentation" class="table-reset" style="border: 0; border-spacing: 0;">
+                                        <tr>
+                                            <td class="brand-mark" th:text="${appCharacterLogo}"
+                                                style="width: 40px; height: 40px; padding: 0; background-color: #4f46e5; border-radius: 12px; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; color: #ffffff; text-align: center; vertical-align: middle; line-height: 40px;">
+                                                N
+                                            </td>
+                                            <td class="brand-spacer" style="width: 12px; padding: 0; font-size: 0; line-height: 0;">&nbsp;</td>
+                                            <td class="brand-name" th:text="${appName}"
+                                                style="padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; color: #ffffff;">
+                                                App Name
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td class="header-label hide-mobile"
+                                    th:text="#{message.mail.activation.template.header}"
+                                    style="padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; text-align: right; vertical-align: middle; color: #94a3b8;">
+                                    Account activation
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="hero px" style="padding: 42px 48px 0 48px;">
+                        <span class="eyebrow"
+                              th:text="#{message.mail.activation.template.final-step}"
+                              style="display: inline-block; padding: 6px 12px; background-color: #eef2ff; color: #4338ca; border-radius: 999px; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;">Final step</span>
+                        <h1 class="hero-title"
+                            style="margin: 20px 0 0 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 34px; line-height: 1.2; letter-spacing: -0.8px; font-weight: 700; color: #0f172a;">
+                            <span style="white-space: pre-line"
+                                  th:text="#{message.mail.activation.template.greeting-recipient(${recipientName})}">Welcome aboard,<br/>Alex</span>
+                        </h1>
+                        <p class="hero-text"
+                           style="white-space: pre-line; margin: 16px 0 0 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.65; color: #475569;"
+                           th:text="#{message.mail.activation.template.body}">
+                            You’re one click away from activating your account.
+                            Confirm your email address to get started.
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="activation-button"
+                             style="display: block; margin: 16px auto 8px; width: 35%; background-color: #4f46e5; border-radius: 6px; box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25); text-align: center;">
+                            <a class="btn-link"
+                               th:text="#{message.mail.activation.template.button}"
+                               th:href="${activationUrl}" href="#"
+                               style="display: inline-block; padding: 16px 34px; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; border-radius: 6px; text-decoration: none;">ACTIVATE</a>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="note px" style="padding: 16px 48px 0 48px;">
+                        <table role="presentation" class="table-reset note-table"
+                               style="border: 1px solid #fde68a; border-spacing: 0; width: 100%; background-color: #fffbeb; border-radius: 6px;">
+                            <tr>
+                                <td class="note-text"
+                                    th:text="#{message.mail.activation.template.note(${expirationTime}, ${appName})}"
+                                    style="padding: 14px 18px; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.65; color: #92400e;">
+                                    This link expires in 24 hours and can be used only once. If you didn’t create a AppName account, you can safely
+                                    ignore this email.
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fallback px" style="padding: 16px 48px 0 48px;">
+                        <table role="presentation" class="table-reset fallback-table"
+                               style="border: 1px solid #e2e8f0; border-spacing: 0; width: 100%; background-color: #f8fafc; border-radius: 6px;">
+                            <tr>
+                                <td class="fallback-inner" style="padding: 16px 18px;">
+                                    <p class="fallback-label"
+                                       style="margin: 0 0 6px 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #64748b;">
+                                        Button not working?</p>
+                                    <p class="fallback-text"
+                                       style="margin: 0 0 6px 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.6; color: #64748b;">
+                                        Copy and paste this link into your browser:</p>
+                                    <a class="fallback-link"
+                                       href="#"
+                                       th:href="${activationUrl}"
+                                       th:text="${activationUrl}"
+                                       style="font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.6; color: #4f46e5; word-break: break-all; text-decoration: none;">https://example.com/activate?token=…</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="footer px" style="padding: 8px 48px 32px 48px;">
+                        <p class="contact"
+                           style="margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.65; color: #475569;">
+                            <span th:text="#{message.mail.activation.template.footer.contact}">Need a hand? We're just an email away at</span>
+                            <a class="support-email"
+                               href="#"
+                               th:href="'mailto:' + ${supportEmail}"
+                               th:text="${supportEmail}"
+                               style="font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #4f46e5; font-weight: 600; text-decoration: none;">support@example.com</a>.
+                        </p>
+                        <p class="disclaimer"
+                           style="white-space: pre-line; margin: 8px 0 0 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 12px; line-height: 1.65; color: #94a3b8;"
+                           th:text="#{message.mail.activation.template.footer.disclaimer(${appName})}">
+                            You're receiving this email because someone used this address to create AppName account.
+                            If that wasn't you, no action is needed — no account will be activated.
+                        </p>
+                        <div class="divider" style="height: 1px; background-color: #e2e8f0; margin: 20px 0 20px 0; font-size: 0; line-height: 0;">
+                            &nbsp;
+                        </div>
+                        <p class="copyright"
+                           th:text="#{message.mail.activation.template.footer.copyright('&copy;', ${year}, ${appName})}"
+                           style="margin: 0; font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.4px; color: #94a3b8;">
+                            &copy; 2020 AppName. All rights reserved.
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
